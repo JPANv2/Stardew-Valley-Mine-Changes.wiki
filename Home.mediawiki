@@ -291,7 +291,11 @@ Type: whole number (32 bit Integer)
 
 The amount of hits this stone will take to break. Default: 3
 
-==== "professionChanges" list ====
+=== "professionChanges" list ===
 Changes to chance based on existing professions are made here. Count changes are ignored.
 
+== "itemReplacements" list ==
+Allows replacing floor items (like quartz) with any Object in the game (including JsonAssets ones).
+
+Identical to the "stoneReplacements" strucute, except replacing "stone" by "item" in any field.
 
