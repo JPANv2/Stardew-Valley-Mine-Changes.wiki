@@ -185,7 +185,7 @@ The chance a Mystic stone (random gems) will spawn in any mine.
 This mod allows for editing what drops from a stone when broken, what stones spawn and what items spawn on the floor, 
 including JsonAssets support.
 
-=== Field types ===
+== Field types ==
 
 === Object Index fields ===
 There are usually two aptly-named fields called <something>Index and <something>Name that determine the object you are referring to. If Index == -1000, the Name is used to try and find a JsonAssets Object with that Display name, and if it exists, use it as the object in question. 
