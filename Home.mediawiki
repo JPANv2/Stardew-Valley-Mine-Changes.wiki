@@ -1,0 +1,297 @@
+Documentation of the Mine Changes config.
+
+NOTE: Running the mod without a config will generate one with the default game values.
+
+== "mapLayout" block ==
+
+This block gathers all mine layout parameters that will be changed when the mine map is generated.
+
+Do note that all chance variables can be zeroed out in special floors or effects, such as monster traps zeroing item and stone chance, and calm buff zeroing out monster spawn.
+
+=== Stone chance variables ===
+
+Three variables that determine the number of stones that will be generated when the mine map loads.
+
+Formula is StoneChance = random ("minStonePerDenominator", "maxStonePerDenominator") / "stoneDenominator"
+
+So, for example "minStonePerDenominator"= 10,"maxStonePerDenominator" = 30 and "stoneDenominator" = 100.0 will generate a chance between 0.1 and 0.29 inclusive (not 0.3) that a tile will have a stone.
+
+This is the first value tested, so if chance >= 1.0, **All solid floor tiles will be stones**, with no space for items like quartz. Monsters will only appear if a stone is replaced with it.
+
+==== "minStonePerDenominator" ====
+
+Type: whole number (32 bit Integer)
+
+The least chance that stone will appear. Must be smaller than "maxStonePerDenominator".
+
+==== "maxStonePerDenominator" ====
+
+Type: whole number (32 bit Integer)
+
+The most chance stone will appear. Must be bigger than "minStonePerDenominator".
+
+==== "stoneDenominator" ====
+
+Type: real number (double)
+
+The divider for the chance for stone to appear. Defaults to 100, so "minStonePerDenominator" and "maxStonePerDenominator" can be considered percentages.
+
+=== Monster Chances ===
+
+These variables control the chance a monster will spawn per tile. 
+
+Formula is MonsterChance = "minMonsterChance" + random(0, "maxRandomMonsterPerDenominator") / "maxRandomMonsterDenominator"
+
+Default is between 0.0002 and 0.0201.
+
+This is the second value tested, and has no restrictions on which tiles they can spawn at, so if MonsterChance >= 1.0f, 
+**All floor tiles with no stones will be occupied by monsters**, leaving no space for items.
+
+==== "minMonsterChance" ====
+
+Type: real number (double)
+
+The minimum chance a monster will spawn.
+
+==== "maxRandomMonsterPerDenominator" ====
+
+Type: whole number (32 bit Integer)
+
+Determines the highest chance that a monster will spawn. Divided by "maxRandomMonsterDenominator".
+
+
+==== "maxRandomMonsterDenominator" ====
+
+Type: real number (double)
+
+The divider to the "maxRandomMonsterPerDenominator" generated number.
+
+=== "itemOnFloorChance" ===
+
+Type: real number (double)
+
+This parameter changes the chance an item will spawn on the floor (such as quartz and the elemental stones).
+
+=== "gemStoneChanceDoubled" === 
+
+Type: real number (double)
+
+This parameter changes the base chance a stone will be turned into a gem node. This chance is always divided by 2, so to get only gems in your mine (and no ores/regular stones) set this to 2.0
+
+=== "barrelLuckMultiplier" ===
+Type: real number (double)
+
+The number of random barrel and crate spawned, multiplied by the player's current luck. Default is +2 random barrels with best luck, but with minimum luck, it would be -2 random barrels.
+
+This value is added to 5 "minimum" barrels, meaning that, with with no luck buffs, in a bad day, you get 3 barrels.
+
+=== "chanceForIceCrystals" ===
+Type: real number (double)
+
+The chance a spawned stone will be converted into an Ice Crystal (which are considered weeds) will spawn on the Ice (40-79) area of the mine.
+
+===  "chanceForMushrooms" ===
+Type: real number (double)
+
+The chance a spawned stone will be converted into a Mushroom in a [[Rainbow Lights Room |https://stardewvalleywiki.com/Mine#The_Mushroom_Floor]]
+
+=== "chanceMonsterHasSpecialItem" ===
+Type: real number (double)
+
+The chance an encountered monster will drop a special item on death
+
+=== "chanceForBigBolder" ===
+Type: real number (double)
+
+After (almost) everthing, free spaces may be filled with 2x2 tile stones. This is the chance they will spawn.
+
+== "stoneChances" Block ==
+
+In this block, we can find the parameters that determines the actual stone that will be spawned it it's not a special entry (such as ice crystals and mushrooms in Rainbow Lights Rooms)
+
+While this block changes the default stone generation, the "stoneReplacements" block allow for further replacing this chosen spawned stones with some other.
+
+=== "CopperChanceUpToLevel40" ===
+Type: real number (double)
+
+The chance a regular stone will turn into a Copper node while on floors 0-39.
+
+=== "IronChanceFromLevel40To80" ===
+Type: real number (double)
+
+The chance a regular stone will turn into an Iron node while on floors 40-79.
+
+=== "GoldChanceFromLevel80To120" ===
+Type: real number (double)
+
+The chance a regular stone will turn into an Gold node while on floors 80-119.
+
+=== Skull Mine Ore Chance ===
+
+While on Skull mine, from floor 10 onwards, there is an increased chance an ore will spawn for each ore that can be found there. So, ores here will usually have a Base chance value and a level chance multiplier that increases with the depth of the mine. If the Ore Chance is reached, the stone will be converted at least to copper, if no other ore is selected.
+
+==== "SkullMineBaseOreChance" ====
+Type: real number (double)
+
+The base chance a stone will be ore.
+
+==== "SkullMineBaseOreChancePerLevel" ====
+Type: real number (double)
+
+The chance increase each mine level after 10 provides.
+
+==== "IridiumBaseChance" ====
+Type: real number (double)
+
+The Base chance Iridium will spawn.
+
+===="GoldChanceSkullMine" === 
+Type: real number (double)
+
+The Base chance gold will spawn in Skull Mine.
+
+==== "GoldChanceSkullMinePerLevelBoost" ====
+Type: real number (double)
+
+The chance increase each mine level after 10 provides.
+
+==== "SkullMineMaxIronChance" ==== 
+Type: real number (double)
+
+Iron is a special case, as it is capped by a value. Set to 1.0 to allow no copper on deeper levels.
+
+==== "IronChanceSkullMinePerLevelBoost" ====
+Type: real number (double)
+
+The chance increase each mine level after 10 provides.
+
+=== "GemChancePerLevelDenominator" ===
+Type: real number (double)
+
+The divider to the chance a stone is a gem. Reducing it increases the chance a gem will spawn in any case, but you can change "gemStoneChanceDoubled" in "mapLayout" to achieve similar effects.
+
+=== "ChanceForPurpleStonePerMiningLevel" ===
+Type: real number (double)
+
+The chance a purple stone (random gems) will spawn in any mine.
+
+=== "ChanceForMysthicStonePerMiningLevel" ===
+Type: real number (double)
+
+The chance a Mystic stone (random gems) will spawn in any mine.
+
+== Custom object manipulation ==
+
+This mod allows for editing what drops from a stone when broken, what stones spawn and what items spawn on the floor, 
+including JsonAssets support.
+
+=== Field types ===
+
+=== Object Index fields ===
+There are usually two aptly-named fields called <something>Index and <something>Name that determine the object you are referring to. If Index == -1000, the Name is used to try and find a JsonAssets Object with that Display name, and if it exists, use it as the object in question. 
+
+=== Chance field ===
+A simple double containing the chance for an action to take place, usually to replace an original object with a new one.
+
+=== "professionChanges" list ===
+This is a list of changes to either chance or min/max spawned item count based on an existing profession.
+
+==== "profession" ====
+Type: whole number (32 bit Integer)
+The ID of the profession you wish the player to have
+
+==== "affectsCount" ====
+Type: boolean
+
+If the profession change will affect Min/Max items (true) or chance (false). Defaults to false.
+
+==== "professionChange" ====
+Type: real number (double)
+
+The change it will apply to the base chance or Min/Max count. In the case of Count, the random number will be rounded at the end, so adding 0.5 to a number will give it another chance of being a different number.
+
+==== "professionOperation" ====
+Type: special string
+
+This field only accepts "+", "-", "*" and "/" as valid input on chance changes or those strings prefixed by "min" and "max" (ex: Max+) for changing the Min/max count values.
+
+This will change the Min/max count or chance by to  <original value> = <original value> <operation> "professionChange".
+
+Using "+", "-", "*" and "/" on Min/Max count changes will change both Min and Max count.
+
+== "breakStones" list ==
+
+This entry is a list of changes to the drops when you break a stone. This works even outside the mines, as it changes what the stone drops when "breakStone" is called.
+
+=== "stoneIndex" and "stoneName" ===
+The Object Index fields for identifying the stone being broken.
+
+I don't think custom JsonAssets Objects can be defined as breakable stones, but if (or when) they did, this would allow for changing their drops.
+
+=== "oreChances" list ===
+The list of Objects that can be dropped by the stone. Each entry can define one object, and multiple of the same object can be defined. All the defined objects will be spawned when the "Stone" is broken with either a Bomb or a Pickaxe.
+
+==== "oreIndex" and "oreName" ====
+The Object Index fields for identifying the Object to drop.
+
+==== "oreChance" ====
+The chance the ore will spawn
+
+==== "minOre" and "maxOre" ====
+The minimum and maximum Object count that will be spawned by this stone break.
+
+Both default to 1.
+
+If min> max or max < min, max and min become the same.
+
+max == min means only the specified amount will be spawned, else a number between Max (inclusive) and min will be chosen.
+
+==== "professionChanges" list ====
+Changes to chance and count based on existing professions are made here.
+
+== "stoneReplacements" list ==
+A list of stone replacements, that is, swapping one stone type for another.
+
+=== "stoneIndex" and "stoneName" ===
+The Object Index fields for identifying the stone that will take another's place.
+
+Nothing stops you from using JsonAssets Objects as a stone, but as stated above, I have yet to be able to break an JsonAssets Object with a Pickaxe.
+
+=== "stonesToReplace" list ===
+A list of indexes of the stones that will be replaced. Empty list without a replaceAll means any regular mine stone (no ores or gems) can be replaced. 
+
+There is no Name field equivalent because, for now at least, no JSonAssets Objects can spawn as stones in the mine.
+
+=== "mineAreas" list ===
+The mine areas the stone will be replaced in. An empty list (with an empty "mineLevels" list) means it can spawn anywhere.
+
+Mine areas can be:
+* 0 (starting area),
+* 10 (overgrown floors  or floors 10-19 of the regular mine)
+* 40 (ice floors, or floors 40-79 of the regular mine) 
+* 80 (lava floors, or floors 80-120 of the regular mine)
+* 121 (skull mine)
+
+=== "mineLevels" list ===
+This allows you to define specific levels the stone will be replaced on, by floor number, or floor number +120 for the skull mine.
+
+=== "replaceAll" === 
+Type: boolean
+
+If any stone can be replaced, even gems and ores. When true, ignores the "stonesToReplace" list.
+Default false.
+
+=== "chance" === 
+Type: real number (double)
+
+The chance the replacement will happen, modifiable by profession.
+
+=== "durability" ===
+Type: whole number (32 bit Integer)
+
+The amount of hits this stone will take to break. Default: 3
+
+==== "professionChanges" list ====
+Changes to chance based on existing professions are made here. Count changes are ignored.
+
+
